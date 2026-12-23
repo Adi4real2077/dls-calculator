@@ -1,0 +1,19 @@
+{
+  "formats": {
+    "ODI": {
+      "max_overs": 50,
+      "min_overs_for_result": 20,
+      "default_g50": 245
+    },
+    "T20": {
+      "max_overs": 20,
+      "min_overs_for_result": 5,
+      "default_g50": 245
+    },
+    "LIST_A_WOMEN_OR_CLUB": {
+      "max_overs": 50,
+      "min_overs_for_result": 20,
+      "default_g50": 200
+    }
+  }
+}
