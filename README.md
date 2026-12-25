@@ -33,3 +33,5 @@ python -m pytest -v
 Uses the publicly available **DLS Standard Edition** resource table (`data/dls_resources.csv`).
 Official ICC international matches use the proprietary DLS 5.0 Professional Edition, so
 targets on recent international fixtures may differ by a few runs.
+
+**Live App:** [Try the DLS Calculator](https://dls-cricket-calculator.streamlit.app/)
