@@ -263,3 +263,43 @@ def test_invalid_overs_and_scores_raise():
             200, 50.0, 20.0, 50.0, 50.0,
             team1_interruptions=[Interruption(25.7, 20.0, 1)],
         )
+def test_par_table_final_row_matches_target(calc):
+    res = calc.calculate_target(250, "ODI")
+    df = calc.generate_par_table(250, "ODI")
+    assert df.iloc[-1]["Overs Bowled"] == "50.0"
+    assert df.iloc[-1]["Overs Left"] == "0.0"
+    for w in range(10):
+        assert df.iloc[-1][f"{w} wkt"] == res.par_score
+
+
+def test_par_table_anchor_value_and_monotonicity(calc):
+    df = calc.generate_par_table(250, "ODI")
+    row_30 = df[df["Overs Bowled"] == "30.0"].iloc[0]
+    assert row_30["2 wkt"] == 119  # R2 = 100 - 52.4 = 47.6 -> floor(250 * 0.476) = 119
+
+    # Non-decreasing across wickets (fixed over) and across overs (fixed wicket)
+    for _, row in df.iterrows():
+        vals = [row[f"{w} wkt"] for w in range(10)]
+        assert vals == sorted(vals)
+    for w in range(10):
+        col_vals = list(df[f"{w} wkt"])
+        assert col_vals == sorted(col_vals)
+
+
+def test_par_table_t20_and_interrupted_chase(calc):
+    df_t20 = calc.generate_par_table(180, "T20")
+    assert len(df_t20) == 16  # overs 5.0 through 20.0 inclusive
+    assert df_t20.iloc[-1]["0 wkt"] == 180
+
+    res_int = calc.calculate_target(
+        250, "ODI", team2_interruptions=[Interruption(30.0, 20.0, 2)]
+    )
+    df_int = calc.generate_par_table(
+        250, "ODI", team2_interruptions=[Interruption(30.0, 20.0, 2)]
+    )
+    assert df_int.iloc[-1]["Overs Bowled"] == "40.0"
+    assert df_int.iloc[-1]["0 wkt"] == res_int.par_score == 212
+
+
+def test_par_table_below_min_overs_empty(calc):
+    assert calc.generate_par_table(180, "T20", team2_scheduled_overs=4.0).empty
