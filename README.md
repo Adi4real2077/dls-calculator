@@ -15,7 +15,7 @@ exportable over-by-over Par Score Tables.
 
 ## Run Locally
 ```bash
-git clone https://github.com/<your-username>/dls-calculator.git
+git clone https://github.com/adi4real2077/dls-calculator.git
 cd dls-calculator
 python -m venv venv
 # Windows PowerShell: .\venv\Scripts\activate
